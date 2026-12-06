@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/arm64 7.3.7-1.el9.elrepo.aarch64 Kernel Configuration
+# Linux/arm64 7.3.8-1.el9.elrepo.aarch64 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-17)"
 CONFIG_CC_IS_GCC=y
@@ -10201,7 +10201,6 @@ CONFIG_PHY_COMMON_PROPS_TEST=m
 CONFIG_GENERIC_PHY=y
 CONFIG_GENERIC_PHY_MIPI_DPHY=y
 CONFIG_PHY_CAN_TRANSCEIVER=m
-# CONFIG_PHY_GOOGLE_USB is not set
 # CONFIG_PHY_NXP_PTN3222 is not set
 # CONFIG_PHY_NXP_TJA1145 is not set
 # CONFIG_PHY_SNPS_EUSB2 is not set
