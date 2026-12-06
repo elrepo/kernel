@@ -1,6 +1,6 @@
 #
 # Automatically generated file; DO NOT EDIT.
-# Linux/x86 7.3.7-1.el10.elrepo.x86_64 Kernel Configuration
+# Linux/x86 7.3.8-1.el10.elrepo.x86_64 Kernel Configuration
 #
 CONFIG_CC_VERSION_TEXT="gcc (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)"
 CONFIG_CC_IS_GCC=y
@@ -10187,7 +10187,6 @@ CONFIG_PHY_COMMON_PROPS_TEST=m
 CONFIG_GENERIC_PHY=y
 CONFIG_GENERIC_PHY_MIPI_DPHY=y
 CONFIG_PHY_CAN_TRANSCEIVER=m
-# CONFIG_PHY_GOOGLE_USB is not set
 CONFIG_USB_LGM_PHY=m
 # CONFIG_PHY_NXP_PTN3222 is not set
 # CONFIG_PHY_NXP_TJA1145 is not set
