@@ -10,7 +10,7 @@
 %global _binary_payload w3T.xzdio
 
 # Define the version of the Linux Kernel Archive tarball.
-%define LKAver 6.12.121
+%define LKAver 6.12.122
 
 # Define the buildid, if required.
 #define buildid .local
@@ -1147,6 +1147,10 @@ fi
 %kernel_variant_files %{with_vdso_install} %{with_default}
 
 %changelog
+* Mon Dec 14 2026 S.Tindall <s10dal@elrepo.org> - 6.12.122-1
+- Updated with the 6.12.122 source tarball.
+- [https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-6.12.122]
+
 * Sat Dec 05 2026 S.Tindall <s10dal@elrepo.org> - 6.12.121-1
 - Updated with the 6.12.121 source tarball.
 - [https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-6.12.121]
