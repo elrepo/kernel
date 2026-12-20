@@ -10,7 +10,7 @@
 %global _binary_payload w3T.xzdio
 
 # Define the version of the Linux Kernel Archive tarball.
-%define LKAver 7.3.9
+%define LKAver 7.3.10
 
 # Define the buildid, if required.
 #define buildid .local
@@ -1191,6 +1191,12 @@ fi
 %kernel_variant_files %{with_vdso_install} %{with_default}
 
 %changelog
+* Sat Dec 19 2026 S.Tindall <s10dal@elrepo.org> - 7.3.10-1
+- Updated with the 7.3.10 source tarball.
+- [https://www.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.10]
+- Added: CONFIG_RTW89_8851BU=m
+- Added: CONFIG_RTW89_USB=m
+
 * Mon Dec 14 2026 S.Tindall <s10dal@elrepo.org> - 7.3.9-1
 - Updated with the 7.3.9 source tarball.
 - [https://www.kernel.org/pub/linux/kernel/v7.x/ChangeLog-7.3.9]
