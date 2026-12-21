@@ -68,7 +68,7 @@
 %endif
 
 # Set pkg_release.
-%define pkg_release 1%{?dist}%{?buildid}
+%define pkg_release 4%{?dist}%{?buildid}
 
 %define KVERREL %{pkg_version}-%{pkg_release}.%{_target_cpu}
 
@@ -647,13 +647,10 @@ fi
 %{__cp} -a --parents arch/x86/tools/relocs.h $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
 %{__cp} -a --parents tools/include/tools/le_byteshift.h $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/
 
-# Now ensure that the Makefile and version.h files have matching
+# Now ensure that the Makefile, version.h and auto.conf files have matching
 # timestamps so that external modules can be built.
 %{_bindir}/touch -r $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/Makefile \
-    $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/generated/uapi/linux/version.h
-
-# Copy .config to include/config/auto.conf so a "make prepare" is unnecessary.
-%{__cp} $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/.config \
+    $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/generated/uapi/linux/version.h \
     $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/config/auto.conf
 
 %{_bindir}/find $RPM_BUILD_ROOT/lib/modules/$KernelVer -name '*.ko' -type f > modnames
@@ -1147,6 +1144,19 @@ fi
 %kernel_variant_files %{with_vdso_install} %{with_default}
 
 %changelog
+* Sun Dec 20 2026 S.Tindall <s10dal@elrepo.org> - 6.12.123-4
+- Assist dkms builds:
+- - # Now ensure that the Makefile and version.h files have matching
+- + # Now ensure that the Makefile, version.h and auto.conf files have matching
+-   # timestamps so that external modules can be built.
+-   %{_bindir}/touch -r $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/Makefile \
+- -     $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/generated/uapi/linux/version.h
+- +     $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/generated/uapi/linux/version.h \
+- +     $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/config/auto.conf
+- - # Copy .config to include/config/auto.conf so a "make prepare" is unnecessary.
+- - %{__cp} $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/.config \
+- -     $RPM_BUILD_ROOT/lib/modules/$KernelVer/build/include/config/auto.conf
+
 * Sat Dec 19 2026 S.Tindall <s10dal@elrepo.org> - 6.12.123-1
 - Updated with the 6.12.123 source tarball.
 - [https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-6.12.123]
