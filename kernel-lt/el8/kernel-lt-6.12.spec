@@ -10,7 +10,7 @@
 %global _binary_payload w3T.xzdio
 
 # Define the version of the Linux Kernel Archive tarball.
-%define LKAver 6.12.123
+%define LKAver 6.12.124
 
 # Define the buildid, if required.
 #define buildid .local
@@ -68,7 +68,7 @@
 %endif
 
 # Set pkg_release.
-%define pkg_release 4%{?dist}%{?buildid}
+%define pkg_release 1%{?dist}%{?buildid}
 
 %define KVERREL %{pkg_version}-%{pkg_release}.%{_target_cpu}
 
@@ -1144,6 +1144,10 @@ fi
 %kernel_variant_files %{with_vdso_install} %{with_default}
 
 %changelog
+* Wed Dec 30 2026 S.Tindall <s10dal@elrepo.org> - 6.12.124-1
+- Updated with the 6.12.124 source tarball.
+- [https://www.kernel.org/pub/linux/kernel/v5.x/ChangeLog-6.12.124]
+
 * Sun Dec 20 2026 S.Tindall <s10dal@elrepo.org> - 6.12.123-4
 - Assist dkms builds:
 - - # Now ensure that the Makefile and version.h files have matching
